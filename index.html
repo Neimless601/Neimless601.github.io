@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <title>ねぇむれす（neimless）</title>
+    <meta
+      name="description"
+      content="ねぇむれす（neimless）の個人サイトです。noteで書いていきます。"
+    />
+    <!--
+      GitHub Pages 用のたたき台です。このファイルを index.html として置いてください。
+      canonical と og:url は GitHub ユーザー名が「neimless」の場合の仮置きです。
+      ユーザー名が違う場合は、実際の公開URL（https://<ユーザー名>.github.io/）に変えてください。
+    -->
+    <link rel="canonical" href="https://neimless601.github.io/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ねぇむれす" />
+    <meta property="og:title" content="ねぇむれす（neimless）" />
+    <meta
+      property="og:description"
+      content="ねぇむれす（neimless）の個人サイトです。noteで書いていきます。"
+    />
+    <meta property="og:url" content="https://neimless601.github.io/" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "ねぇむれす",
+        "alternateName": "neimless",
+        "url": "https://neimless601.github.io/",
+        "sameAs": ["https://note.com/neimless"]
+      }
+    </script>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='42' fill='%23f2762e'/%3E%3Ccircle cx='35' cy='33' r='13' fill='%23ffb37e'/%3E%3C/svg%3E"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      :root {
+        --cream: #fff6e9;
+        --cream-deep: #ffeeda;
+        --ink: #4a2c1a;
+        --ink-soft: #8a5a3b;
+        --orange: #f2762e;
+        --orange-deep: #d95d17;
+        --orange-soft: #ffb37e;
+        --line: #f3c79b;
+      }
+
+      html {
+        min-height: 100%;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100svh;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        background:
+          radial-gradient(circle at 85% 12%, rgba(255, 179, 126, 0.35), transparent 34rem),
+          radial-gradient(circle at 8% 88%, rgba(242, 118, 46, 0.14), transparent 30rem),
+          linear-gradient(180deg, var(--cream) 0%, var(--cream-deep) 100%);
+        color: var(--ink);
+        font-family:
+          "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic",
+          "Noto Sans JP", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      main {
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+        padding: clamp(2.5rem, 8vh, 5rem) 1.5rem;
+      }
+
+      .profile {
+        width: min(100%, 40rem);
+        text-align: center;
+      }
+
+      /* オレンジの丸（CSSのみ） */
+      .ball-wrap {
+        position: relative;
+        width: 7.5rem;
+        height: 6.25rem;
+        margin: 0 auto 1.75rem;
+      }
+
+      .ball {
+        position: absolute;
+        left: 50%;
+        bottom: 0.9rem;
+        width: 3.4rem;
+        height: 3.4rem;
+        margin-left: -1.7rem;
+        border-radius: 50%;
+        background:
+          radial-gradient(circle at 32% 28%, #ffd9b8 0 18%, transparent 42%),
+          radial-gradient(circle at 50% 50%, #ff9a4d 0%, var(--orange) 62%, var(--orange-deep) 100%);
+        box-shadow: inset -0.45rem -0.55rem 0.9rem rgba(160, 64, 8, 0.35);
+        animation: bounce 2.6s ease-in-out infinite;
+      }
+
+      .ball::after {
+        content: "";
+        position: absolute;
+        inset: 0.35rem 0.9rem;
+        border-right: 2px solid rgba(255, 246, 233, 0.55);
+        border-radius: 50%;
+        transform: rotate(18deg);
+      }
+
+      .ball-shadow {
+        position: absolute;
+        left: 50%;
+        bottom: 0.35rem;
+        width: 3rem;
+        height: 0.55rem;
+        margin-left: -1.5rem;
+        border-radius: 50%;
+        background: rgba(180, 92, 32, 0.28);
+        filter: blur(2px);
+        animation: shadow 2.6s ease-in-out infinite;
+      }
+
+      /* 下のライン */
+      .table-line {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 3px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, transparent, var(--line) 18%, var(--line) 82%, transparent);
+      }
+
+      .table-line::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: 0;
+        width: 3px;
+        height: 1.1rem;
+        margin-left: -1.5px;
+        border-radius: 999px;
+        background: var(--line);
+      }
+
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-1.35rem);
+        }
+      }
+
+      @keyframes shadow {
+        0%,
+        100% {
+          transform: scaleX(1);
+          opacity: 1;
+        }
+        50% {
+          transform: scaleX(0.68);
+          opacity: 0.55;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .ball,
+        .ball-shadow {
+          animation: none;
+        }
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(3.4rem, 14vw, 6.5rem);
+        font-weight: 800;
+        line-height: 1.08;
+        letter-spacing: 0.04em;
+        text-wrap: balance;
+      }
+
+      .roman {
+        margin: 0.9rem 0 0;
+        color: var(--orange-deep);
+        font-size: clamp(1rem, 4vw, 1.3rem);
+        font-weight: 700;
+        letter-spacing: 0.42em;
+        text-indent: 0.42em;
+      }
+
+      .greeting {
+        margin: clamp(2.25rem, 6vh, 3.25rem) 0 0;
+        font-size: clamp(1.05rem, 4.4vw, 1.3rem);
+        line-height: 1.9;
+        text-wrap: balance;
+      }
+
+      .about {
+        margin: 0.35rem 0 0;
+        color: var(--ink-soft);
+        font-size: clamp(1rem, 4.2vw, 1.2rem);
+        line-height: 1.9;
+        text-wrap: balance;
+      }
+
+      .note-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.65rem;
+        min-height: 3.5rem;
+        margin-top: clamp(2.25rem, 6vh, 3rem);
+        padding: 0.9rem 2.4rem;
+        border-radius: 999px;
+        background: linear-gradient(180deg, #ff8a3d, var(--orange));
+        box-shadow:
+          0 0.65rem 1.4rem rgba(217, 93, 23, 0.32),
+          inset 0 1px 0 rgba(255, 255, 255, 0.45);
+        color: #fffaf3;
+        font-size: 1.1rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-decoration: none;
+        transition:
+          transform 160ms ease,
+          box-shadow 160ms ease,
+          background 160ms ease;
+      }
+
+      .note-button::after {
+        content: "→";
+        font-weight: 700;
+        transition: transform 160ms ease;
+      }
+
+      .note-button:hover {
+        background: linear-gradient(180deg, #ff974e, #f97f36);
+        box-shadow:
+          0 0.85rem 1.7rem rgba(217, 93, 23, 0.38),
+          inset 0 1px 0 rgba(255, 255, 255, 0.45);
+        transform: translateY(-2px);
+      }
+
+      .note-button:hover::after {
+        transform: translateX(3px);
+      }
+
+      .note-button:active {
+        transform: translateY(0);
+      }
+
+      .note-button:focus-visible {
+        outline: 3px solid var(--orange-deep);
+        outline-offset: 4px;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .note-button,
+        .note-button::after {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="profile">
+        <div class="ball-wrap" aria-hidden="true">
+          <div class="ball"></div>
+          <div class="ball-shadow"></div>
+          <div class="table-line"></div>
+        </div>
+
+        <h1>ねぇむれす</h1>
+        <p class="roman">neimless</p>
+
+        <p class="greeting">Hello World. みなさまご機嫌いかが？ねぇむれすと申します。</p>
+        <p class="about">noteで書いていきます。</p>
+
+        <a class="note-button" href="https://note.com/neimless">noteを読む</a>
+      </div>
+    </main>
+  </body>
+</html>
